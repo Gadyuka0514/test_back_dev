@@ -45,7 +45,6 @@
 
 ```bash
 git clone <repository-url>
-cd event-booking-system
 ```
 
 ### 2. Установка зависимостей
@@ -60,20 +59,13 @@ npm install
 Установка зависимостей для frontend:
 
 ```bash
-cd ../frontend
+cd frontend
 npm install
-cd ..
 ```
 
 ### 3. Настройка базы данных PostgreSQL
 
-Создайте базу данных PostgreSQL:
-
-```bash
-psql -U postgres
-CREATE DATABASE event_booking;
-\q
-```
+Создайте базу данных PostgreSQL.
 
 ### 4. Настройка переменных окружения
 
@@ -92,7 +84,7 @@ DB_PASSWORD=your_password
 
 # JWT
 JWT_SECRET=your-secret-key-change-this-in-production
-JWT_EXPIRES_IN=7d
+JWT_EXPIRES_IN=24h
 ```
 
 ### 5. Запуск миграций и seed данных
@@ -199,60 +191,3 @@ Password: password123
 - `user_id` (VARCHAR, FOREIGN KEY) - Ссылка на пользователя
 - `created_at` (TIMESTAMP) - Дата создания
 - UNIQUE constraint на (event_id, user_id) - предотвращает двойное бронирование
-
-## Применяемые принципы
-
-### SOLID
-
-- **Single Responsibility**: Каждый класс/модуль отвечает за одну задачу (сервисы, контроллеры, middleware)
-- **Open/Closed**: Код открыт для расширения через middleware и сервисы
-- **Liskov Substitution**: Типы TypeScript обеспечивают правильное использование интерфейсов
-- **Interface Segregation**: Разделение типов и интерфейсов по их назначению
-- **Dependency Inversion**: Использование зависимостей через импорты и инъекции
-
-### DRY (Don't Repeat Yourself)
-
-- Переиспользуемые компоненты (EventCard)
-- Общий API client с interceptors
-- Централизованная обработка ошибок
-- Общие типы для frontend и backend
-
-### KISS (Keep It Simple, Stupid)
-
-- Простая и понятная структура проекта
-- Минимальное количество зависимостей
-- Понятные названия переменных и функций
-- Прямолинейная бизнес-логика
-
-### Best Practices
-
-- TypeScript для типобезопасности
-- Валидация данных на backend
-- Централизованная обработка ошибок
-- JWT для аутентификации
-- Хеширование паролей
-- Индексы в БД для производительности
-- Транзакции для критических операций
-- Responsive дизайн
-- Loading states и error handling на frontend
-
-## Production Build
-
-Для сборки production версии:
-
-```bash
-npm run build
-```
-
-Запуск production версии:
-
-```bash
-cd backend
-npm start
-```
-
-Для frontend нужно будет настроить веб-сервер (nginx, apache) для раздачи статических файлов из `frontend/dist`.
-
-## Лицензия
-
-MIT
